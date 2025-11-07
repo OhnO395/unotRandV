@@ -1,0 +1,15 @@
+{
+  "name": "UnoV2 Dev Container",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "backend",
+  "workspaceFolder": "/app",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint"
+      ]
+    }
+  },
+  "forwardPorts": [3000, 5173, 5432],
+  "postCreateCommand": "npm install"
+}

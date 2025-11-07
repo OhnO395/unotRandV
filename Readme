@@ -1,0 +1,198 @@
+# 🎮 UNO Loser Tracker
+
+ระบบติดตามผู้แพ้ในเกม UNO พร้อมระบบสถิติและการจัดการห้องต่างๆ
+
+## ✨ Features
+
+### สำหรับผู้ใช้ทั่วไป
+- 🏠 **หน้าแรก**: แสดงห้องทั้งหมดที่มีในระบบ
+- 🔒 **ห้อง Public/Private**: เข้าห้อง public ได้เลย หรือใส่รหัสผ่านสำหรับห้อง private
+- 📊 **สถิติผู้เล่น**: 
+  - แสดงจำนวนครั้งที่แพ้ของแต่ละคน
+  - 🏆 ถ้วยทอง 3 ใบสำหรับอันดับ 1 (แพ้มากที่สุด)
+  - 🥈 เหรียญเงิน 2 เหรียญสำหรับอันดับ 2
+  - 🥉 เหรียญทองแดง 1 เหรียญสำหรับอันดับ 3
+  - 🔺 ลูกศรแดงแสดงจำนวนการแพ้ในวันนั้น (รีเซ็ตทุกวันใหม่)
+- 🎯 **บันทึกการแข่งขัน**: เลือกผู้ชนะ (1 คน) และผู้แพ้ (1+ คน) แล้วบันทึก
+- 👥 **จัดการผู้เล่น**: เพิ่มผู้เล่นใหม่ หรือเลือกจากผู้เล่นที่มีอยู่
+
+### สำหรับ Admin
+- ➕ **สร้างห้อง**: กำหนดชื่อห้อง, จำนวนรอบ (ไม่จำกัดถ้าไม่ใส่), รหัสผ่าน (public ถ้าไม่ใส่)
+- ✏️ **แก้ไขห้อง**: เปลี่ยนชื่อ, จำนวนรอบ, รหัสผ่าน
+- 🗑️ **ลบห้อง**: ลบห้องพร้อมข้อมูลทั้งหมด
+
+## 🛠️ Tech Stack
+
+- **Frontend**: Vue 3 + Vite + Vue Router
+- **Backend**: Node.js + Express
+- **Database**: PostgreSQL
+- **Package Manager**: Yarn (Frontend), NPM (Backend)
+- **Containerization**: Docker + Docker Compose
+
+## 📋 Prerequisites
+
+- Docker & Docker Compose
+- Git
+
+## 🚀 Quick Start
+
+### 1. Clone Repository
+```bash
+git clone <your-repo-url>
+cd uno-loser-tracker
+```
+
+### 2. Setup Environment Variables
+```bash
+cp .env.example .env
+```
+
+แก้ไขไฟล์ `.env` ตามต้องการ:
+```env
+# Database
+DB_HOST=hostname_here
+DB_PORT=5432
+DB_USER=Username_here
+DB_PASSWORD=your_secure_password_here
+DB_NAME=Database_name_here
+
+# Backend
+JWT_SECRET=your_jwt_secret_change_me_to_random_string
+PORT=3000
+
+# Frontend
+VITE_API_URL=http://localhost:3000/api
+
+### 3. Start Services
+```bash
+docker-compose up -d
+```
+
+### 4. Access Application
+- **Frontend**: http://localhost:5173
+- **Backend API**: http://localhost:3000
+
+## 📁 Project Structure
+
+```
+uno-loser-tracker/
+├── backend/                 # Node.js Express API
+│   ├── src/
+│   │   ├── index.js        # Main server file
+│   │   ├── config/         # Database configuration
+│   │   ├── routes/         # API routes
+│   │   │   ├── auth.js     # Authentication
+│   │   │   ├── rooms.js    # Room management
+│   │   │   ├── players.js  # Player management
+│   │   │   └── games.js    # Game recording & stats
+│   │   └── middleware/     # Auth middleware
+│   └── migrations/         # Database schema
+│
+└── frontend/               # Vue 3 application
+    ├── src/
+    │   ├── main.js
+    │   ├── App.vue
+    │   ├── router/         # Vue Router
+    │   ├── views/          # Page components
+    │   │   ├── Home.vue    # Home page with room list
+    │   │   ├── Admin.vue   # Admin management page
+    │   │   └── Room.vue    # Room detail & game tracking
+    │   ├── components/     # Reusable components
+    │   │   ├── LoginModal.vue
+    │   │   ├── RoomPasswordModal.vue
+    │   │   ├── RoomCard.vue
+    │   │   ├── PlayerStats.vue
+    │   │   ├── PlayerSelector.vue
+    │   │   └── GameRecorder.vue
+    │   └── composables/    # API helper
+    │       └── useApi.js
+    └── vite.config.js
+```
+
+## 🗄️ Database Schema
+
+### Tables
+1. **rooms** - ห้องต่างๆ
+   - id, name, max_rounds, password_hash, created_at
+
+2. **players** - ผู้เล่น
+   - id, name (unique), created_at
+
+3. **games** - บันทึกการเล่นแต่ละรอบ
+   - id, room_id, game_date, created_at
+
+4. **game_participants** - ผู้เล่นในแต่ละรอบ
+   - id, game_id, player_id, is_winner, is_loser
+
+## 🔧 Development Commands
+
+### View Logs
+```bash
+docker-compose logs -f
+
+# View specific service
+docker-compose logs -f frontend
+docker-compose logs -f backend
+docker-compose logs -f postgres
+```
+
+### Restart Services
+```bash
+docker-compose restart
+
+# Restart specific service
+docker-compose restart frontend
+docker-compose restart backend
+```
+
+### Stop Services
+```bash
+docker-compose down
+
+# Stop and remove volumes
+docker-compose down -v
+```
+
+### Rebuild Services
+```bash
+docker-compose up -d --build
+```
+
+## 🎮 Usage Guide
+
+### สำหรับผู้ใช้ทั่วไป
+
+1. **เข้าห้อง**
+   - เลือกห้องจากหน้าแรก
+   - ใส่รหัสผ่าน (ถ้ามี) แล้วเข้าไป
+
+2. **เลือกผู้เล่น**
+   - ด้านขวาล่าง: เลือกผู้เล่นที่จะเข้าร่วม
+   - หรือเพิ่มผู้เล่นใหม่
+
+3. **บันทึกผลการแข่งขัน**
+   - ด้านขวาบน: คลิกชื่อผู้เล่นเพื่อเลือกเป็นผู้ชนะหรือผู้แพ้
+   - ผู้ชนะ: 1 คน
+   - ผู้แพ้: 1+ คน
+   - กดบันทึก
+
+4. **ดูสถิติ**
+   - ด้านซ้าย: ดูอันดับผู้แพ้
+   - ลูกศรแดง 🔺 = จำนวนการแพ้ในวันนี้
+
+### สำหรับ Admin
+
+1. **Login**
+   - กดปุ่ม "Admin Login" มุมบนขวา
+
+2. **สร้างห้องใหม่**
+   - ไปหน้า Admin
+   - กด "+ สร้างห้องใหม่"
+   - กรอกข้อมูล:
+     - **ชื่อห้อง**: ชื่อที่จะแสดง
+     - **จำนวนรอบ**: ว่างไว้ = ไม่จำกัด
+     - **รหัสผ่าน**: ว่างไว้ = Public (ทุกคนเข้าได้)
+
+3. **แก้ไข/ลบห้อง**
+   - กดปุ่ม "แก้ไข" หรือ "ลบ" ในตาราง
+
